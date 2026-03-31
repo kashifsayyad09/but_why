@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechSolver - Project Structure Overview</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root {
+    --bg: #0a0a0f; --card: #13131a; --border: #252535;
+    --accent: #818cf8; --green: #34d399; --orange: #fb923c;
+    --red: #f87171; --yellow: #fbbf24; --blue: #60a5fa;
+    --text: #f1f5f9; --muted: #94a3b8;
+    --font: 'Space Grotesk', sans-serif; --mono: 'JetBrains Mono', monospace;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text); font-family:var(--font); padding:32px 20px; min-height:100vh; }
+  h1 { font-size:2rem; font-weight:700; text-align:center; margin-bottom:6px; }
+  h1 span { color:var(--accent); }
+  .subtitle { text-align:center; color:var(--muted); margin-bottom:40px; font-size:.95rem; }
+
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:18px; max-width:1300px; margin:0 auto 40px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; overflow:hidden; transition:.2s; }
+  .card:hover { border-color:var(--accent); box-shadow:0 0 24px rgba(129,140,248,.08); transform:translateY(-2px); }
+  .card-head { padding:16px 18px 14px; display:flex; align-items:center; gap:12px; border-bottom:1px solid var(--border); }
+  .card-icon { width:38px; height:38px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1rem; flex-shrink:0; }
+  .card-title { font-weight:700; font-size:.95rem; }
+  .card-desc { font-size:.78rem; color:var(--muted); margin-top:2px; }
+  .card-body { padding:14px 18px; }
+  .file-item { display:flex; align-items:center; gap:8px; padding:5px 0; font-size:.8rem; color:var(--muted); border-bottom:1px solid #1a1a25; }
+  .file-item:last-child { border:none; }
+  .file-item .fi-name { font-family:var(--mono); color:var(--text); font-size:.78rem; }
+  .file-item .fi-desc { color:var(--muted); margin-left:auto; text-align:right; font-size:.72rem; }
+  .file-icon { font-size:.7rem; width:14px; }
+
+  .flow { max-width:900px; margin:0 auto 40px; }
+  .flow-title { font-size:1.2rem; font-weight:700; margin-bottom:18px; display:flex; align-items:center; gap:8px; color:var(--accent); }
+  .flow-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px; }
+  .flow-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px; }
+  .flow-num { font-size:1.8rem; font-weight:700; color:var(--border); margin-bottom:8px; }
+  .flow-step { font-weight:600; font-size:.9rem; margin-bottom:6px; }
+  .flow-detail { font-size:.78rem; color:var(--muted); line-height:1.6; }
+
+  .db-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px; max-width:1300px; margin:0 auto 40px; }
+  .db-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px; }
+  .db-name { font-family:var(--mono); color:var(--green); font-weight:600; font-size:.9rem; margin-bottom:8px; display:flex; align-items:center; gap:6px; }
+  .db-field { font-size:.72rem; color:var(--muted); padding:2px 0; display:flex; gap:6px; }
+  .db-field .ft { color:var(--blue); font-family:var(--mono); font-size:.68rem; }
+
+  .aws-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; max-width:900px; margin:0 auto 40px; }
+  .aws-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; }
+  .aws-head { display:flex; align-items:center; gap:10px; margin-bottom:12px; font-weight:700; }
+  .aws-icon { width:34px; height:34px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:.9rem; }
+  .step { display:flex; gap:8px; align-items:flex-start; font-size:.8rem; color:var(--muted); margin-bottom:7px; }
+  .step-n { color:var(--accent); font-weight:700; font-family:var(--mono); flex-shrink:0; }
+
+  .legend { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-bottom:40px; }
+  .legend-item { display:flex; align-items:center; gap:6px; font-size:.8rem; color:var(--muted); }
+  .legend-dot { width:10px; height:10px; border-radius:50%; }
+
+  section { margin-bottom:40px; }
+  .section-title { font-size:1.1rem; font-weight:700; margin-bottom:16px; color:var(--accent); display:flex; align-items:center; gap:8px; border-bottom:1px solid var(--border); padding-bottom:10px; max-width:1300px; margin:0 auto 16px; }
+
+  .badge { display:inline-flex; align-items:center; gap:4px; padding:2px 8px; border-radius:4px; font-size:.68rem; font-weight:700; }
+  .g { background:rgba(52,211,153,.12); color:var(--green); }
+  .b { background:rgba(96,165,250,.12); color:var(--blue); }
+  .o { background:rgba(251,146,60,.12); color:var(--orange); }
+  .r { background:rgba(248,113,113,.12); color:var(--red); }
+  .y { background:rgba(251,191,36,.12); color:var(--yellow); }
+
+  .api-table { max-width:1300px; margin:0 auto; background:var(--card); border:1px solid var(--border); border-radius:14px; overflow:hidden; }
+  .api-table table { width:100%; border-collapse:collapse; }
+  .api-table th { padding:10px 16px; text-align:left; font-size:.75rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); background:#0d0d14; border-bottom:1px solid var(--border); }
+  .api-table td { padding:10px 16px; font-size:.8rem; border-bottom:1px solid var(--border); }
+  .api-table tr:last-child td { border:none; }
+  .api-table tr:hover td { background:#1a1a24; }
+  .method { font-family:var(--mono); font-weight:700; }
+  .ep { font-family:var(--mono); color:var(--accent); }
+</style>
+</head>
+<body>
+
+<h1>Tech<span>Solver</span> Platform</h1>
+<p class="subtitle">Complete PHP + MySQL (AWS RDS) | Problem-Sharing Community Platform</p>
+
+<!-- LEGEND -->
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div> Public pages</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--blue)"></div> Auth required</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--orange)"></div> Admin only</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--accent)"></div> API endpoints</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--muted)"></div> Config/includes</div>
+</div>
+
+<!-- FILE STRUCTURE -->
+<section>
+  <div class="section-title"><i class="fas fa-folder-open"></i> File Structure</div>
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-icon" style="background:rgba(52,211,153,.12);color:var(--green)"><i class="fas fa-home"></i></div>
+        <div><div class="card-title">Root Pages</div><div class="card-desc">Public-facing PHP files</div></div>
+      </div>
+      <div class="card-body">
+        <div class="file-item"><i class="fas fa-file-code file-icon" style="color:var(--green)"></i><span class="fi-name">index.php</span><span class="fi-desc">Homepage + feed</span></div>
+        <div class="file-item"><i class="fas fa-file-code file-icon" style="color:var(--green)"></i><span class="fi-name">login.php</span><span class="fi-desc">Authentication</span></div>
+        <div class="file-item"><i class="fas fa-file-code file-icon" style="color:var(--green)"></i><span class="fi-name">register.php</span><span class="fi-desc">New account signup</span></div>
+        <div class="file-item"><i class="fas fa-file-code file-icon" style="color:var(--green)"></i><span class="fi-name">post.php</span><span class="fi-desc">View problem+solution</span></div>
+        <div class="file-item"><i class="fas fa-file-code file-icon" style="color:var(--green)"></i><span class="fi-name">category.php</span><span class="fi-desc">Category post list</span></div>
+        <div class="file-item"><i class="fas fa-file-code file-icon" style="color:var(--green)"></i><span class="fi-name">search.php</span><span class="fi-desc">Full search results</span></div>
+        <div class="file-item"><i class="fas fa-file-code file-icon" style="color:var(--green)"></i><span class="fi-name">profile.php</span><span class="fi-desc">Public user profile</span></div>
+        <div class="file-item"><i class="fas fa-file-code file-icon" style="color:var(--blue)"></i><span class="fi-name">post-problem.php</span><span class="fi-desc">Submit solution <span class="badge b">Auth</span></span></div>
+        <div class="file-item"><i class="fas fa-file-code file-icon" style="color:var(--blue)"></i><span class="fi-name">bookmarks.php</span><span class="fi-desc">Saved posts <span class="badge b">Auth</span></span></div>
+        <div class="file-item"><i class="fas fa-file-code file-icon" style="color:var(--blue)"></i><span class="fi-name">settings.php</span><span class="fi-desc">Account settings <span class="badge b">Auth</span></span></div>
+        <div class="file-item"><i class="fas fa-file-code file-icon" style="color:var(--blue)"></i><span class="fi-name">my-posts.php</span><span class="fi-desc">My posts <span class="badge b">Auth</span></span></div>
+        <div class="file-item"><i class="fas fa-file-code file-icon" style="color:var(--muted)"></i><span class="fi-name">logout.php</span><span class="fi-desc">Session destroy</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-icon" style="background:rgba(251,191,36,.12);color:var(--yellow)"><i class="fas fa-cog"></i></div>
+        <div><div class="card-title">config/</div><div class="card-desc">Database & environment</div></div>
+      </div>
+      <div class="card-body">
+        <div class="file-item"><i class="fas fa-database file-icon" style="color:var(--yellow)"></i><span class="fi-name">database.php</span><span class="fi-desc">AWS RDS PDO + DB class</span></div>
+        <div class="file-item"><i class="fas fa-file-alt file-icon" style="color:var(--yellow)"></i><span class="fi-name">schema.sql</span><span class="fi-desc">11 tables + seed data</span></div>
+        <div class="file-item"><i class="fas fa-certificate file-icon" style="color:var(--muted)"></i><span class="fi-name">rds-ca-2019-root.pem</span><span class="fi-desc">AWS SSL cert</span></div>
+      </div>
+      <div class="card-head" style="margin-top:4px">
+        <div class="card-icon" style="background:rgba(96,165,250,.12);color:var(--blue)"><i class="fas fa-puzzle-piece"></i></div>
+        <div><div class="card-title">includes/</div><div class="card-desc">Shared PHP components</div></div>
+      </div>
+      <div class="card-body">
+        <div class="file-item"><i class="fas fa-tools file-icon" style="color:var(--blue)"></i><span class="fi-name">functions.php</span><span class="fi-desc">Auth + helpers + utils</span></div>
+        <div class="file-item"><i class="fas fa-heading file-icon" style="color:var(--blue)"></i><span class="fi-name">header.php</span><span class="fi-desc">Navbar, search, HTML head</span></div>
+        <div class="file-item"><i class="fas fa-paragraph file-icon" style="color:var(--blue)"></i><span class="fi-name">footer.php</span><span class="fi-desc">Footer, toasts, scripts</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-icon" style="background:rgba(251,146,60,.12);color:var(--orange)"><i class="fas fa-shield-alt"></i></div>
+        <div><div class="card-title">admin/</div><div class="card-desc">Admin panel (admin role only)</div></div>
+      </div>
+      <div class="card-body">
+        <div class="file-item"><i class="fas fa-tachometer-alt file-icon" style="color:var(--orange)"></i><span class="fi-name">index.php</span><span class="fi-desc">Dashboard + stats</span></div>
+        <div class="file-item"><i class="fas fa-file-alt file-icon" style="color:var(--orange)"></i><span class="fi-name">posts.php</span><span class="fi-desc">Manage all posts</span></div>
+        <div class="file-item"><i class="fas fa-users file-icon" style="color:var(--orange)"></i><span class="fi-name">users.php</span><span class="fi-desc">User management</span></div>
+        <div class="file-item"><i class="fas fa-layer-group file-icon" style="color:var(--orange)"></i><span class="fi-name">categories.php</span><span class="fi-desc">Category CRUD</span></div>
+        <div class="file-item"><i class="fas fa-comments file-icon" style="color:var(--orange)"></i><span class="fi-name">comments.php</span><span class="fi-desc">Moderate comments</span></div>
+        <div class="file-item"><i class="fas fa-tags file-icon" style="color:var(--orange)"></i><span class="fi-name">tags.php</span><span class="fi-desc">Tag management</span></div>
+        <div class="file-item"><i class="fas fa-cog file-icon" style="color:var(--orange)"></i><span class="fi-name">settings.php</span><span class="fi-desc">Site settings</span></div>
+        <div class="file-item"><i class="fas fa-history file-icon" style="color:var(--orange)"></i><span class="fi-name">activity-log.php</span><span class="fi-desc">Audit trail</span></div>
+        <div class="file-item"><i class="fas fa-chart-bar file-icon" style="color:var(--orange)"></i><span class="fi-name">analytics.php</span><span class="fi-desc">Growth charts</span></div>
+        <div class="file-item"><i class="fas fa-user-shield file-icon" style="color:var(--orange)"></i><span class="fi-name">roles.php</span><span class="fi-desc">Assign moderators</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-icon" style="background:rgba(129,140,248,.12);color:var(--accent)"><i class="fas fa-plug"></i></div>
+        <div><div class="card-title">api/</div><div class="card-desc">JSON REST endpoints</div></div>
+      </div>
+      <div class="card-body">
+        <div class="file-item"><i class="fas fa-search file-icon" style="color:var(--accent)"></i><span class="fi-name">search.php</span><span class="fi-desc">GET — Live search</span></div>
+        <div class="file-item"><i class="fas fa-thumbs-up file-icon" style="color:var(--accent)"></i><span class="fi-name">vote.php</span><span class="fi-desc">POST — Up/downvote</span></div>
+        <div class="file-item"><i class="fas fa-bookmark file-icon" style="color:var(--accent)"></i><span class="fi-name">bookmark.php</span><span class="fi-desc">POST — Toggle bookmark</span></div>
+        <div class="file-item"><i class="fas fa-comment file-icon" style="color:var(--accent)"></i><span class="fi-name">comment.php</span><span class="fi-desc">POST — Add comment</span></div>
+        <div class="file-item"><i class="fas fa-palette file-icon" style="color:var(--accent)"></i><span class="fi-name">set-theme.php</span><span class="fi-desc">POST — Save theme</span></div>
+        <div class="file-item"><i class="fas fa-bell file-icon" style="color:var(--accent)"></i><span class="fi-name">notifications.php</span><span class="fi-desc">POST — Mark read</span></div>
+        <div class="file-item"><i class="fas fa-shield-alt file-icon" style="color:var(--orange)"></i><span class="fi-name">admin-action.php</span><span class="fi-desc">POST — Admin CRUD</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-icon" style="background:rgba(248,113,113,.12);color:var(--red)"><i class="fas fa-paint-brush"></i></div>
+        <div><div class="card-title">assets/</div><div class="card-desc">Static files</div></div>
+      </div>
+      <div class="card-body">
+        <div class="file-item"><i class="fab fa-css3 file-icon" style="color:var(--blue)"></i><span class="fi-name">css/style.css</span><span class="fi-desc">Main styles + themes</span></div>
+        <div class="file-item"><i class="fab fa-css3 file-icon" style="color:var(--blue)"></i><span class="fi-name">css/admin.css</span><span class="fi-desc">Admin panel styles</span></div>
+        <div class="file-item"><i class="fab fa-js file-icon" style="color:var(--yellow)"></i><span class="fi-name">js/main.js</span><span class="fi-desc">Theme, search, voting, UI</span></div>
+        <div class="file-item"><i class="fab fa-js file-icon" style="color:var(--yellow)"></i><span class="fi-name">js/admin.js</span><span class="fi-desc">Charts, bulk actions</span></div>
+        <div class="file-item"><i class="fas fa-folder file-icon" style="color:var(--muted)"></i><span class="fi-name">uploads/</span><span class="fi-desc">avatars, thumbnails</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- DB TABLES -->
+<section>
+  <div class="section-title"><i class="fas fa-database"></i> Database Tables (AWS RDS MySQL)</div>
+  <div class="db-grid">
+    <div class="db-card"><div class="db-name"><i class="fas fa-users"></i> users</div>
+      <div class="db-field">id, username, email <span class="ft">UNIQUE</span></div>
+      <div class="db-field">password <span class="ft">bcrypt</span></div>
+      <div class="db-field">role <span class="ft">user|mod|admin</span></div>
+      <div class="db-field">theme_preference, avatar</div>
+      <div class="db-field">reputation, last_login</div>
+    </div>
+    <div class="db-card"><div class="db-name"><i class="fas fa-file-alt"></i> posts</div>
+      <div class="db-field">title, slug <span class="ft">UNIQUE</span></div>
+      <div class="db-field">problem_description <span class="ft">LONGTEXT</span></div>
+      <div class="db-field">solution <span class="ft">LONGTEXT</span></div>
+      <div class="db-field">difficulty, status, tags</div>
+      <div class="db-field">views, upvotes, is_featured</div>
+      <div class="db-field"><span class="ft">FULLTEXT</span> search index</div>
+    </div>
+    <div class="db-card"><div class="db-name"><i class="fas fa-layer-group"></i> categories</div>
+      <div class="db-field">name, slug, icon, color</div>
+      <div class="db-field">post_count, sort_order</div>
+      <div class="db-field">parent_id <span class="ft">FK self</span></div>
+    </div>
+    <div class="db-card"><div class="db-name"><i class="fas fa-comments"></i> comments</div>
+      <div class="db-field">post_id, user_id <span class="ft">FK</span></div>
+      <div class="db-field">parent_id <span class="ft">threaded</span></div>
+      <div class="db-field">content, upvotes</div>
+      <div class="db-field">is_solution, is_flagged</div>
+    </div>
+    <div class="db-card"><div class="db-name"><i class="fas fa-thumbs-up"></i> votes</div>
+      <div class="db-field">user_id, post_id <span class="ft">UNIQUE</span></div>
+      <div class="db-field">comment_id <span class="ft">UNIQUE</span></div>
+      <div class="db-field">vote_type <span class="ft">up|down</span></div>
+    </div>
+    <div class="db-card"><div class="db-name"><i class="fas fa-bookmark"></i> bookmarks</div>
+      <div class="db-field">user_id, post_id <span class="ft">UNIQUE</span></div>
+      <div class="db-field">created_at</div>
+    </div>
+    <div class="db-card"><div class="db-name"><i class="fas fa-bell"></i> notifications</div>
+      <div class="db-field">user_id, type, message</div>
+      <div class="db-field">link, is_read</div>
+    </div>
+    <div class="db-card"><div class="db-name"><i class="fas fa-history"></i> activity_log</div>
+      <div class="db-field">user_id, action</div>
+      <div class="db-field">target_type, target_id</div>
+      <div class="db-field">ip_address, user_agent</div>
+    </div>
+    <div class="db-card"><div class="db-name"><i class="fas fa-cog"></i> settings</div>
+      <div class="db-field">setting_key <span class="ft">UNIQUE</span></div>
+      <div class="db-field">setting_value, setting_type</div>
+    </div>
+  </div>
+</section>
+
+<!-- AUTH FLOW -->
+<section>
+  <div class="section-title"><i class="fas fa-key"></i> Authentication Flow</div>
+  <div class="flow" style="max-width:1300px">
+    <div class="flow-grid" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr))">
+      <div class="flow-card"><div class="flow-num">01</div><div class="flow-step">Submit Form</div><div class="flow-detail">login.php or register.php with CSRF token validation</div></div>
+      <div class="flow-card"><div class="flow-num">02</div><div class="flow-step">Validate</div><div class="flow-detail">Check fields, email format, password length, uniqueness</div></div>
+      <div class="flow-card"><div class="flow-num">03</div><div class="flow-step">Verify Hash</div><div class="flow-detail">password_verify() against bcrypt hash (cost 12)</div></div>
+      <div class="flow-card"><div class="flow-num">04</div><div class="flow-step">Create Session</div><div class="flow-detail">$_SESSION[user_id, user_name, user_role, user_email]</div></div>
+      <div class="flow-card"><div class="flow-num">05</div><div class="flow-step">Log Activity</div><div class="flow-detail">Insert into activity_log: action, IP, user agent</div></div>
+      <div class="flow-card"><div class="flow-num">06</div><div class="flow-step">Redirect</div><div class="flow-detail">To original destination or homepage</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- AWS SETUP -->
+<section>
+  <div class="section-title"><i class="fab fa-aws"></i> AWS RDS Setup Steps</div>
+  <div class="aws-grid">
+    <div class="aws-card">
+      <div class="aws-head"><div class="aws-icon" style="background:rgba(251,146,60,.12);color:var(--orange)"><i class="fas fa-server"></i></div> Create RDS Instance</div>
+      <div class="step"><span class="step-n">1.</span> AWS Console → RDS → Create Database</div>
+      <div class="step"><span class="step-n">2.</span> Engine: MySQL 8.0</div>
+      <div class="step"><span class="step-n">3.</span> Instance: db.t3.micro (free tier)</div>
+      <div class="step"><span class="step-n">4.</span> Set master username + password</div>
+      <div class="step"><span class="step-n">5.</span> VPC: same as your app server</div>
+      <div class="step"><span class="step-n">6.</span> Public access: NO (use security groups)</div>
+    </div>
+    <div class="aws-card">
+      <div class="aws-head"><div class="aws-icon" style="background:rgba(96,165,250,.12);color:var(--blue)"><i class="fas fa-shield-alt"></i></div> Security Group</div>
+      <div class="step"><span class="step-n">1.</span> RDS Security Group → Inbound Rules</div>
+      <div class="step"><span class="step-n">2.</span> Type: MySQL/Aurora</div>
+      <div class="step"><span class="step-n">3.</span> Port: 3306</div>
+      <div class="step"><span class="step-n">4.</span> Source: App Server SG (NOT 0.0.0.0/0)</div>
+      <div class="step"><span class="step-n">5.</span> Copy RDS endpoint URL</div>
+    </div>
+    <div class="aws-card">
+      <div class="aws-head"><div class="aws-icon" style="background:rgba(52,211,153,.12);color:var(--green)"><i class="fas fa-database"></i></div> Initialize DB</div>
+      <div class="step"><span class="step-n">1.</span> Update config/database.php with endpoint</div>
+      <div class="step"><span class="step-n">2.</span> Download AWS SSL cert (.pem)</div>
+      <div class="step"><span class="step-n">3.</span> Run: mysql -h [endpoint] -u admin -p &lt; schema.sql</div>
+      <div class="step"><span class="step-n">4.</span> Schema creates DB + 11 tables + seed data</div>
+      <div class="step"><span class="step-n">5.</span> Change default admin password!</div>
+    </div>
+  </div>
+</section>
+
+<!-- API TABLE -->
+<section>
+  <div class="section-title"><i class="fas fa-plug"></i> API Endpoints</div>
+  <div class="api-table">
+    <table>
+      <thead><tr><th>Method</th><th>Endpoint</th><th>Auth</th><th>Description</th><th>Returns</th></tr></thead>
+      <tbody>
+        <tr><td><span class="method" style="color:var(--green)">GET</span></td><td><span class="ep">/api/search.php?q=</span></td><td><span class="badge g">Public</span></td><td>Full-text + LIKE search</td><td>{results[], total}</td></tr>
+        <tr><td><span class="method" style="color:var(--blue)">POST</span></td><td><span class="ep">/api/vote.php</span></td><td><span class="badge b">Auth</span></td><td>Toggle vote on post/comment</td><td>{success, action, count}</td></tr>
+        <tr><td><span class="method" style="color:var(--blue)">POST</span></td><td><span class="ep">/api/bookmark.php</span></td><td><span class="badge b">Auth</span></td><td>Toggle bookmark on post</td><td>{success, action}</td></tr>
+        <tr><td><span class="method" style="color:var(--blue)">POST</span></td><td><span class="ep">/api/comment.php</span></td><td><span class="badge b">Auth</span></td><td>Add or delete comment</td><td>{success, comment}</td></tr>
+        <tr><td><span class="method" style="color:var(--blue)">POST</span></td><td><span class="ep">/api/set-theme.php</span></td><td><span class="badge g">Public</span></td><td>Save theme to cookie + DB</td><td>{success, theme}</td></tr>
+        <tr><td><span class="method" style="color:var(--blue)">POST</span></td><td><span class="ep">/api/notifications.php</span></td><td><span class="badge b">Auth</span></td><td>Mark notifications as read</td><td>{success}</td></tr>
+        <tr><td><span class="method" style="color:var(--blue)">POST</span></td><td><span class="ep">/api/admin-action.php</span></td><td><span class="badge o">Admin</span></td><td>CRUD: posts, users, categories</td><td>{success, message}</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div style="text-align:center;padding:40px 0 20px;color:var(--muted);font-size:.85rem">
+  <p>Default Admin: <code style="color:var(--accent);font-family:var(--mono)">admin@techsolver.com</code> / <code style="color:var(--accent);font-family:var(--mono)">Admin@2024</code> — Change immediately after setup!</p>
+</div>
+</body>
+</html>
